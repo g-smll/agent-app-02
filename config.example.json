@@ -1,0 +1,5 @@
+{
+  "api_key": "你的百炼平台API Key",
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "model": "qwen-plus"
+}
