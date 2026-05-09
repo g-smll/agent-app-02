@@ -184,3 +184,62 @@ A: 检查以下几点：
 1. `config.json` 中的 API Key 是否正确
 2. 网络是否能访问 `dashscope.aliyuncs.com`
 3. 账户是否有余额
+
+---
+
+## LangChain 版本
+
+### 简介
+
+本项目新增了 LangChain 框架实现的 Agent 版本，与手写版功能完全相同，用于对比学习。通过两种实现方式的对比，你可以清楚看到 Agent 框架到底帮你做了什么。
+
+### 运行方式
+
+```bash
+# 1. 安装新增依赖
+pip install -r requirements.txt
+
+# 2. 运行 LangChain 版本（配置文件与手写版共用同一个 config.json）
+python langchain_agent.py
+```
+
+### 新增文件说明
+
+| 文件 | 说明 |
+|------|------|
+| `langchain_tools.py` | LangChain 版工具定义（使用 @tool 装饰器） |
+| `langchain_agent.py` | LangChain 版主程序（使用 AgentExecutor） |
+
+### 手写版 vs LangChain 版核心区别
+
+| 对比维度 | 手写版（simple_agent.py） | LangChain 版（langchain_agent.py） |
+|----------|--------------------------|------------------------------------|
+| 工具定义 | 函数 + JSON Schema + 映射字典 | 函数 + @tool 装饰器 |
+| ReAct 循环 | 手动 while 循环 + 条件判断 | AgentExecutor 自动处理 |
+| 工具调度 | 手动解析 tool_calls + 手动执行 | 框架自动解析和执行 |
+| 消息管理 | 手动维护 messages 列表 | 框架通过 agent_scratchpad 自动管理 |
+| 错误处理 | 自己写 try-except | handle_parsing_errors=True |
+| 调试观察 | 自己 print 每一步 | verbose=True 自动打印 |
+| 代码量 | 约 250 行（agent + tools） | 约 180 行（agent + tools） |
+| 学习价值 | 理解底层原理 | 理解框架用法 |
+
+### 新增依赖
+
+```
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-core>=0.3.0
+```
+
+安装命令：
+
+```bash
+pip install langchain langchain-openai langchain-core
+```
+
+### 学习建议
+
+1. **先看手写版**：理解 Agent 的底层原理（ReAct 循环、Tool Calling 机制）
+2. **再看 LangChain 版**：理解框架如何封装这些原理
+3. **对比两者**：关注代码注释中的【对比手写版】标记
+4. **运行观察**：LangChain 版开启了 verbose 模式，可以看到框架内部的推理过程
